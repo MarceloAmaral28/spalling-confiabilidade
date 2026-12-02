@@ -70,7 +70,7 @@ O método pressupõe que as distâncias entre os atributos padronizados sejam re
 
 ![Exemplo bidimensional de CL e AL, com classes reais, acertos, erros e amostras de baixa densidade.](figuras/dcal-exemplo-bidimensional.png)
 
-*Exemplo bidimensional da avaliação de confiabilidade pontual por Concordância Local e Ajuste Local (Figura 4.14 da tese). Fonte: [Amaral e Real (2026)](https://doi.org/10.1590/s1678-86212026000101027).*
+*Exemplo bidimensional da avaliação de confiabilidade pontual por Concordância Local e Ajuste Local. Fonte: [Amaral e Real (2026)](https://doi.org/10.1590/s1678-86212026000101027).*
 
 O exemplo considera cinco vizinhos para facilitar a visualização; o aplicativo utiliza dez. As amostras 1 e 3 têm o mesmo AL, mas diferem em CL devido à distância ao vizinho cuja classe real diverge da classe predita. As amostras 2 e 4 têm a mesma CL, mas diferem em AL devido à distância ao vizinho cuja predição foi incorreta. A amostra 5 ilustra como a remoção de observações em regiões de menor densidade altera a composição da vizinhança de referência.
 

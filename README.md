@@ -39,7 +39,7 @@ A CL avalia a concordância entre a classe predita e as classes reais das amostr
   <img src="docs/figuras/dcal-fluxo.png" width="640" alt="Fluxo do DCAL: filtro de densidade, seleção dos vizinhos, cálculo de CL e AL e classificação de confiabilidade.">
 </p>
 
-*Fluxo da avaliação de confiabilidade pontual por filtro de densidade, Concordância Local e Ajuste Local (Figura 4.13 da tese). Fonte: [Amaral e Real (2026)](https://doi.org/10.1590/s1678-86212026000101027).*
+*Fluxo da avaliação de confiabilidade pontual por filtro de densidade, Concordância Local e Ajuste Local. Fonte: [Amaral e Real (2026)](https://doi.org/10.1590/s1678-86212026000101027).*
 
 Neste aplicativo, uma predição é classificada como confiável quando CL ≥ 0,80 e AL ≥ 0,75. Esses limiares são escolhas operacionais para a base analisada. Os indicadores não representam probabilidades de acerto, e a classificação como confiável não garante que a predição esteja correta.
 
