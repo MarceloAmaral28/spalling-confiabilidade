@@ -23,6 +23,7 @@ st.set_page_config(page_title='Spalling — confiabilidade pontual', page_icon='
 
 @st.cache_resource(show_spinner='Carregando o modelo e a base de referência…')
 def load_model() -> SpallingModel:
+    """Carrega o modelo e os metadados da versão publicada."""
     return SpallingModel(ROOT / 'assets')
 
 
