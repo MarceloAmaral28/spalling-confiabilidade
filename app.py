@@ -1,5 +1,3 @@
-"""Interface pública em português. Execute: streamlit run app.py."""
-
 from pathlib import Path
 from io import BytesIO
 import os
@@ -23,7 +21,6 @@ st.set_page_config(page_title='Spalling — confiabilidade pontual', page_icon='
 
 @st.cache_resource(show_spinner='Carregando o modelo e a base de referência…')
 def load_model() -> SpallingModel:
-    """Carrega o modelo e os metadados da versão publicada."""
     return SpallingModel(ROOT / 'assets')
 
 

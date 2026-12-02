@@ -30,8 +30,6 @@ class Evaluation:
 
 
 class SpallingModel:
-    """Carrega apenas o modelo e a base operacional; não treina modelos."""
-
     def __init__(self, assets: str | Path):
         self.assets = Path(assets)
         self.metadata = json.loads((self.assets / 'metadata.json').read_text(encoding='utf-8'))

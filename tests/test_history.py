@@ -1,4 +1,3 @@
-"""Verifica o histórico da sessão e o conteúdo do Excel exportado."""
 from io import BytesIO
 from pathlib import Path
 import unittest

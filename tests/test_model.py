@@ -1,5 +1,3 @@
-"""Regressão numérica contra resultados de referência."""
-
 import json
 from pathlib import Path
 import unittest
