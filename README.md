@@ -1,73 +1,70 @@
 # Spalling do concreto
 
-Aplicativo em português para predição da ocorrência de spalling e avaliação de confiabilidade pontual. Destinado ao uso pelo navegador, sem conhecimento de Python.
+Aplicativo para predição de spalling do concreto exposto a temperaturas elevadas, com avaliação da confiabilidade pontual por CL e AL e explicação local por valores SHAP.
 
-O cenário é fixo: **XGBoost com oito variáveis**, modelo previamente treinado com 904 amostras de 47 referências. A ferramenta mostra a predição, CL, AL, atendimento conjunto dos critérios e explicação local por Tree SHAP. Não treina modelos durante o uso, não exige login e não grava as avaliações em arquivos ou banco de dados.
+**[Acessar o aplicativo](https://spalling-confiabilidade.streamlit.app/)**
 
-## Publicar e obter um link
+O modelo XGBoost utiliza oito atributos e foi treinado com 904 amostras de 47 referências bibliográficas. O modelo e os critérios de decisão permanecem fixos durante o uso.
 
-Siga [PUBLICAR.md](PUBLICAR.md). É possível fazer o upload pelo navegador do GitHub, sem instalar Git. A hospedagem proposta é o Streamlit Community Cloud.
+## Uso
 
-## Usar a ferramenta
+1. Preencha os oito campos nas unidades indicadas e clique em **Avaliar**.
+2. Consulte a classe predita, a probabilidade estimada e os indicadores CL e AL.
+3. Nos quadros abaixo do resultado, consulte as contribuições SHAP e as informações dos dez vizinhos.
 
-1. Preencha os oito campos nas unidades indicadas.
-2. Clique em **Avaliar**.
-3. Consulte a predição e a confiabilidade. Na sequência, veja quais variáveis influenciaram a saída do modelo.
+**Carregar exemplo** preenche uma amostra da base de treinamento. **Limpar campos** remove o preenchimento e o resultado atual, preservando o histórico.
 
-O botão **Carregar exemplo** preenche um registro real da base apenas para demonstração. Ele não representa validação externa. **Limpar campos** remove a entrada e o resultado da sessão.
+Cada avaliação válida acrescenta uma linha ao histórico. Use **Baixar histórico de avaliações (.xlsx)** para salvar os resultados. O histórico é temporário e é apagado ao recarregar a página.
 
-| Entrada | Unidade na tela |
+| Atributo | Unidade de entrada |
 |---|---|
-| Relação água/aglomerante | Razão adimensional, por exemplo 0,30 |
-| Taxa de aquecimento | °C/min |
-| Teor de umidade | %, por exemplo 3 para 3% |
-| Comprimento característico | mm |
-| Temperatura máxima de exposição | °C |
-| Relação sílica ativa/aglomerante | Razão adimensional, por exemplo 0,10 para 10% |
+| Relação água/aglomerante | Razão, por exemplo 0,30 |
+| Relação sílica ativa/aglomerante | Razão, por exemplo 0,10 |
 | Tamanho máximo do agregado | mm |
 | Quantidade de fibras de polipropileno | kg/m³ |
+| Taxa de aquecimento | °C/min |
+| Temperatura máxima de exposição | °C |
+| Comprimento característico | mm |
+| Teor de umidade | %, por exemplo 3 para 3% |
 
-A interface converte a umidade de porcentagem para fração antes da inferência. Os outros atributos mantêm as unidades da base. Comprimento característico é a menor distância de escape do vapor entre o centroide e a superfície do corpo de prova, conforme definido no projeto.
+O comprimento característico é a menor distância de escape do vapor entre o centroide e a superfície do corpo de prova. A umidade informada em porcentagem é convertida para fração antes do cálculo.
 
-## Limites de interpretação
+## Método e limites de aplicação
 
-A base representa corpos de prova de dimensões reduzidas, aquecidos sem carregamento mecânico externo e sem restrição imposta à deformação. Não representa diretamente elementos estruturais carregados ou restringidos.
+A ocorrência de spalling é predita quando a probabilidade estimada é maior ou igual a 0,50. A predição atende aos critérios de confiabilidade quando CL ≥ 0,80 e AL ≥ 0,75.
 
-Atender a CL ≥ 0,80 e AL ≥ 0,75 fornece evidência empírica de concordância e ajuste local; não é garantia de acerto nem certificação da segurança de um elemento. CL e AL não são probabilidades de acerto. O filtro de densidade atua na base de referência, não constitui sozinho um teste de pertencimento da nova amostra ao domínio experimental. Valores fora das faixas observadas são sinalizados na tela sem mudar a regra original CL + AL.
+A base representa corpos de prova de dimensões reduzidas, sem carregamento mecânico externo e sem restrição imposta à deformação. Os resultados não representam diretamente elementos estruturais carregados ou restringidos. CL e AL não são probabilidades de acerto nem garantia de segurança. O aviso de extrapolação identifica valores fora das faixas individuais observadas; estar dentro dessas faixas não garante suporte para uma combinação de atributos.
 
-Os resultados do artigo inicial em português, com 855 amostras e outros parâmetros, não devem ser atribuídos a esta versão do aplicativo.
+As fórmulas, os parâmetros e a interpretação de SHAP estão em [Metodologia](docs/METODOLOGIA.md).
 
-## Arquivos
+## Execução local
 
-```text
-app.py                         Interface Streamlit
-spalling.py                    Predição, CL, AL e Tree SHAP
-requirements.txt               Dependências com versões fixas
-assets/model.ubj               Modelo XGBoost original, formato nativo
-assets/reference.csv           Entradas, classes e acertos OOF-LORO
-assets/metadata.json           Ordem das variáveis, parâmetros e hashes
-.streamlit/config.toml         Tema e configuração de execução
-tests/                         Paridade numérica e fluxo da interface
-.github/workflows/tests.yml    Testes automáticos no GitHub
-docs/METODOLOGIA.md             Método, origem e limites
-docs/VALIDACAO.md               Evidências dos testes desta versão
-```
-
-Os artefatos operacionais foram exportados do cenário `08Var_XGB_todas_refs` do notebook 31. Não é necessário enviar os notebooks, resultados intermediários, PDFs dos artigos ou objetos joblib/pickle para a hospedagem. O modelo é carregado em formato nativo UBJSON; a base de referência é um CSV com precisão preservada.
-
-## Execução local para desenvolvimento
-
-Com Python 3.12, na pasta deste repositório:
+Ambiente testado: Python 3.12. Na pasta do repositório, crie um ambiente virtual e instale as dependências:
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
+```
+
+Ative o ambiente no Windows PowerShell:
+
+```powershell
 .venv\Scripts\Activate.ps1
-# Linux/macOS:
-# source .venv/bin/activate
+```
+
+No Linux ou macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Em seguida:
+
+```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
+
+Os arquivos necessários do modelo e da base operacional acompanham o repositório. Não é necessário treinar o modelo para executar o aplicativo.
 
 ## Testes
 
@@ -75,18 +72,26 @@ python -m streamlit run app.py
 python -m unittest discover -s tests -v
 ```
 
-Os testes comparam resultados a casos de referência calculados usando as funções originais do projeto e o modelo operacional do notebook 31. A validação de software não amplia a validação científica do método.
+Os testes verificam resultados numéricos de referência, entradas inválidas, fluxo do formulário e exportação do histórico. Eles verificam a implementação e não substituem a validação experimental do modelo.
 
-O cálculo nativo de Tree SHAP do XGBoost é usado para reduzir as dependências da hospedagem. Sua equivalência com `shap.TreeExplainer` foi verificada na preparação desta versão. As contribuições são em margem/log-odds, não pontos percentuais de probabilidade.
+## Dados e referências
 
-## Autoria e referências
+O [Fire-Induced Concrete Spalling Dataset](https://github.com/MarceloAmaral28/Fire-Induced-Concrete-Spalling-Dataset) reúne os 904 registros e o [mapeamento das 47 referências bibliográficas](https://github.com/MarceloAmaral28/Fire-Induced-Concrete-Spalling-Dataset/blob/main/reference_mapping.csv).
 
-Pesquisa de Marcelo Mesquita do Amaral e Mauro de Vasconcellos Real.
+A base operacional `assets/reference.csv` contém os oito atributos usados pelo app, os identificadores dos registros e referências, as classes observadas e os acertos das predições fora do treino obtidas por LOROCV. Essa base é necessária ao cálculo de CL e AL.
 
-- Amaral, M. M. do; Real, M. de V. **Podemos confiar na predição de spalling do concreto sob incêndio por aprendizado de máquina?** Ambiente Construído, v. 26, e155274, 2026. [DOI](https://doi.org/10.1590/s1678-86212026000101027).
-- [Documentação do Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud).
-- [Documentação de persistência do XGBoost](https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html).
+Referência científica relacionada:
+
+Amaral, M. M. do; Real, M. de V. **Podemos confiar na predição de spalling do concreto sob incêndio por aprendizado de máquina?** Ambiente Construído, v. 26, e155274, 2026. [DOI](https://doi.org/10.1590/s1678-86212026000101027). O artigo descreve uma etapa anterior, com 855 amostras; seus resultados não devem ser atribuídos diretamente à versão atual do aplicativo.
+
+## Versão de referência e citação
+
+Versão funcional de referência: [commit 4665a02](https://github.com/MarceloAmaral28/spalling-confiabilidade/tree/4665a029184c35df6e7b2680e3b86959b7631fec). Essa identificação permite recuperar o estado do aplicativo anterior à revisão documental.
+
+Sugestão de citação do software:
+
+> AMARAL, Marcelo Mesquita do. Spalling do concreto: aplicativo de predição e confiabilidade pontual. 2026. Versão de referência: 4665a02. Disponível em: https://github.com/MarceloAmaral28/spalling-confiabilidade.
 
 ## Licença
 
-A licença de distribuição do código, modelo e base deve ser definida pelo autor antes da publicação. Este pacote não acrescenta uma licença aos materiais originais. Consulte [docs/LICENCA.md](docs/LICENCA.md).
+O código-fonte e a documentação de autoria de Marcelo Mesquita do Amaral estão sob a [licença MIT](LICENSE). O modelo treinado e os arquivos de dados não estão abrangidos por essa licença. Consulte [Abrangência da licença](docs/LICENCA.md).
