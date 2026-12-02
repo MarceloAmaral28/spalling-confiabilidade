@@ -1,4 +1,4 @@
-"""Regressão numérica contra resultados do código original do notebook 31."""
+"""Regressão numérica contra resultados de referência."""
 
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ class ModelTests(unittest.TestCase):
         cls.model = SpallingModel(ROOT / 'assets')
         cls.fixtures = json.loads((ROOT / 'tests/fixtures.json').read_text(encoding='utf-8'))
 
-    def test_numeric_parity_with_notebook31(self):
+    def test_numeric_parity_with_reference_results(self):
         for case in self.fixtures['cases']:
             with self.subTest(case=case['name']):
                 actual = self.model.evaluate(case['inputs'])

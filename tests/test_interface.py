@@ -1,4 +1,4 @@
-"""Fluxo de formulário, conversão de umidade e atualização da avaliação."""
+"""Fluxo de formulário, conversão do teor de umidade e atualização da avaliação."""
 
 from pathlib import Path
 import unittest

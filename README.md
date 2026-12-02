@@ -86,11 +86,11 @@ Amaral, M. M. do; Real, M. de V. **Podemos confiar na predição de spalling do 
 
 ## Versão de referência e citação
 
-Versão funcional de referência: [commit 4665a02](https://github.com/MarceloAmaral28/spalling-confiabilidade/tree/4665a029184c35df6e7b2680e3b86959b7631fec). Essa identificação permite recuperar o estado do aplicativo anterior à revisão documental.
+Versão de referência: [v1.0.0](https://github.com/MarceloAmaral28/spalling-confiabilidade/releases/tag/v1.0.0).
 
 Sugestão de citação do software:
 
-> AMARAL, Marcelo Mesquita do. Spalling do concreto: aplicativo de predição e confiabilidade pontual. 2026. Versão de referência: 4665a02. Disponível em: https://github.com/MarceloAmaral28/spalling-confiabilidade.
+> AMARAL, Marcelo Mesquita do. Spalling do concreto: aplicativo de predição e confiabilidade pontual. 2026. Versão 1.0.0. Disponível em: https://github.com/MarceloAmaral28/spalling-confiabilidade.
 
 ## Licença
 

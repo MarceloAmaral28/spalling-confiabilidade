@@ -1,4 +1,4 @@
-"""Inferência e confiabilidade do cenário 08Var/XGB do notebook 31."""
+"""Inferência e confiabilidade do modelo XGBoost com oito atributos."""
 
 from __future__ import annotations
 
@@ -113,7 +113,7 @@ class SpallingModel:
         )
 
     def explain(self, inputs: dict[str, float]) -> tuple[np.ndarray, float]:
-        """Tree SHAP exato em margem/log-odds, como no notebook 31.
+        """Tree SHAP exato em margem/log-odds.
 
         XGBoost inclui o cálculo nativo de Tree SHAP. Evita carregar o pacote
         shap no servidor; a paridade com TreeExplainer é verificada nos testes.

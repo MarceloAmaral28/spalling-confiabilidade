@@ -1,8 +1,6 @@
 {
   "app_version": "1.0.0",
   "scenario": "08Var_XGB_todas_refs",
-  "source_notebook": "31_app_nova_amostra.ipynb",
-  "source_artifact": "RESULTADOS/31_app_nova_amostra/OBJETOS/APP_OPERACIONAL/08Var_XGB_todas_refs/objeto_app_operacional_31.joblib",
   "source_artifact_sha256": "74972f030bcefafb61dca97d8fbc7b4e0fef10a0013ed5d6fc6850ea48a831d6",
   "n_samples": 904,
   "n_references": 47,
@@ -54,7 +52,7 @@
       "ui_format": "%.3f",
       "strictly_positive": false,
       "physical_max": 1.0,
-      "help": "Informe em porcentagem: para 3% de umidade, digite 3. A ferramenta converte para 0,03, unidade usada pelo modelo. Empregue a mesma definição de teor de umidade dos ensaios da base.",
+      "help": "Informe em porcentagem: para um teor de umidade de 3%, digite 3. A ferramenta converte para 0,03, unidade usada pelo modelo. Empregue a mesma definição de teor de umidade dos ensaios da base.",
       "training_min": 0.0,
       "training_max": 0.078,
       "example": 0.05

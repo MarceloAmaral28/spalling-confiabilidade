@@ -1,5 +1,5 @@
 {
-  "source": "Original FUNCOES/funcoes.py + notebook 31 operational object + shap.TreeExplainer",
+  "source": "Reference results from the original implementation and shap.TreeExplainer",
   "source_artifact_sha256": "74972f030bcefafb61dca97d8fbc7b4e0fef10a0013ed5d6fc6850ea48a831d6",
   "cases": [
     {

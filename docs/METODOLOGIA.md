@@ -4,7 +4,7 @@
 
 O aplicativo utiliza um modelo XGBoost com oito atributos, treinado com 904 amostras de 47 referências bibliográficas. O modelo salvo é carregado sem retreinamento. A ordem dos atributos, unidades, parâmetros e hashes de integridade estão em `assets/metadata.json`.
 
-A umidade é informada em porcentagem e dividida por 100 antes do cálculo. As razões água/aglomerante e sílica ativa/aglomerante não têm unidade. Os outros atributos mantêm as unidades indicadas no formulário.
+O teor de umidade é informado em porcentagem e dividido por 100 antes do cálculo. As razões água/aglomerante e sílica ativa/aglomerante não têm unidade. Os outros atributos mantêm as unidades indicadas no formulário.
 
 A classe predita é 1 (ocorrência de spalling) quando a probabilidade estimada é maior ou igual a 0,50; caso contrário, é 0 (não ocorrência). A classificação usa os atributos sem padronização. A padronização descrita a seguir é usada no cálculo das distâncias.
 
