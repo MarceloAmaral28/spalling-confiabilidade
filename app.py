@@ -212,7 +212,7 @@ def display_result(model: SpallingModel, result: Evaluation) -> None:
         st.markdown('**Legenda**')
         st.markdown(
             f'- **Ocorreu spalling?** 0 = não; 1 = sim, conforme o resultado experimental do vizinho. {check} indica concordância com a nova predição; {cross} indica discordância.\n'
-            f'- **O modelo acertou?** 0 = não; 1 = sim. {check} indica acerto; {cross} indica erro. A avaliação utiliza LORO-CV, com a referência bibliográfica inteira do vizinho excluída do treinamento.\n'
+            f'- **O modelo acertou?** 0 = não; 1 = sim. {check} indica acerto; {cross} indica erro. A avaliação utiliza LOROCV, mantendo todas as amostras da mesma referência bibliográfica do vizinho fora do treinamento.\n'
             '- **Peso relativo:** participação de cada vizinho no cálculo de CL e AL.',
             unsafe_allow_html=True,
         )
@@ -252,6 +252,7 @@ def display_result(model: SpallingModel, result: Evaluation) -> None:
 st.title('Spalling do concreto')
 st.markdown('Predição e confiabilidade pontual para concreto exposto a temperaturas elevadas.')
 st.caption('XGBoost · 8 variáveis · base de 904 amostras de 47 referências')
+st.info('Esta ferramenta pode cometer erros. Confira os resultados e utilize-os como apoio à análise de engenharia.')
 
 try:
     model = load_model()
