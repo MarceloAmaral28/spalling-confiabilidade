@@ -27,7 +27,7 @@ Cada avaliação válida acrescenta uma linha ao histórico. Use **Baixar histó
 | Comprimento característico | mm |
 | Teor de umidade | %, por exemplo 3 para 3% |
 
-O comprimento característico é a menor distância de escape do vapor entre o centroide e a superfície do corpo de prova. A umidade informada em porcentagem é convertida para fração antes do cálculo.
+O comprimento característico é a menor distância de escape do vapor entre o centroide e a superfície do corpo de prova. O teor de umidade informado em porcentagem é convertido para fração antes do cálculo.
 
 ## Método e limites de aplicação
 
