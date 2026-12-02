@@ -1,4 +1,4 @@
-"""Inferência e confiabilidade do modelo XGBoost com oito atributos."""
+"""Predição de spalling e avaliação da confiabilidade pontual com XGBoost e oito atributos."""
 
 from __future__ import annotations
 
