@@ -1,6 +1,6 @@
 # Spalling do concreto
 
-Aplicativo para predição de spalling do concreto exposto a temperaturas elevadas, com avaliação da confiabilidade pontual por CL e AL e explicação local por valores SHAP.
+Aplicativo web para predição da ocorrência de spalling do concreto, avaliação da confiabilidade pontual pelo método DCAL e explicação local por valores SHAP.
 
 **[Acessar o aplicativo](https://spalling-confiabilidade.streamlit.app/)**
 
@@ -29,13 +29,27 @@ Cada avaliação válida acrescenta uma linha ao histórico. Use **Baixar histó
 
 O comprimento característico é a menor distância de escape do vapor entre o centroide e a superfície do corpo de prova. O teor de umidade informado em porcentagem é convertido para fração antes do cálculo.
 
-## Método e limites de aplicação
+## Confiabilidade pontual pelo DCAL
 
-A ocorrência de spalling é predita quando a probabilidade estimada é maior ou igual a 0,50. A predição atende aos critérios de confiabilidade quando CL ≥ 0,80 e AL ≥ 0,75.
+O DCAL avalia a confiabilidade individual das predições. Aplicado após a predição, combina um filtro de densidade com dois indicadores: **Concordância Local (CL)** e **Ajuste Local (AL)**.
 
-A base representa corpos de prova de dimensões reduzidas, sem carregamento mecânico externo e sem restrição imposta à deformação. Os resultados não representam diretamente elementos estruturais carregados ou restringidos. CL e AL não são probabilidades de acerto nem garantia de segurança. O aviso de extrapolação identifica valores fora das faixas individuais observadas; estar dentro dessas faixas não garante suporte para uma combinação de atributos.
+A CL avalia a concordância entre a classe predita e as classes reais das amostras vizinhas. O AL considera o desempenho histórico do classificador nessas amostras, obtido por predições fora do treinamento. Nos dois indicadores, os vizinhos mais próximos recebem maior peso.
 
-As fórmulas, os parâmetros e a interpretação de SHAP estão em [Metodologia](docs/METODOLOGIA.md).
+<p align="center">
+  <img src="docs/figuras/dcal-fluxo.png" width="640" alt="Fluxo do DCAL: filtro de densidade, seleção dos vizinhos, cálculo de CL e AL e classificação de confiabilidade.">
+</p>
+
+*Fluxo da avaliação de confiabilidade pontual por filtro de densidade, Concordância Local e Ajuste Local (Figura 4.13 da tese). Fonte: [Amaral e Real (2026)](https://doi.org/10.1590/s1678-86212026000101027).*
+
+Neste aplicativo, uma predição é classificada como confiável quando CL ≥ 0,80 e AL ≥ 0,75. Esses limiares são escolhas operacionais para a base analisada. Os indicadores não representam probabilidades de acerto, e a classificação como confiável não garante que a predição esteja correta.
+
+As fórmulas, os parâmetros e o exemplo ilustrativo do DCAL estão em [Metodologia](docs/METODOLOGIA.md).
+
+## Limites de aplicação
+
+A ocorrência de spalling é predita quando a probabilidade estimada é maior ou igual a 0,50.
+
+A base representa corpos de prova de dimensões reduzidas, sem carregamento mecânico externo e sem restrição imposta à deformação. Os resultados não representam diretamente elementos estruturais carregados ou restringidos. O aviso de extrapolação identifica valores fora das faixas individuais observadas; estar dentro dessas faixas não garante suporte para uma combinação de atributos.
 
 ## Execução local
 
