@@ -1,5 +1,7 @@
 # Concrete Spalling
 
+**[Português](README.md)**
+
 Web application for predicting the occurrence of concrete spalling, assessing pointwise prediction reliability using the DCAL method, and providing local explanations based on SHAP values.
 
 **[Access the application](https://spalling-confiabilidade.streamlit.app/)**
