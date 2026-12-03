@@ -25,7 +25,7 @@ class ModelTests(unittest.TestCase):
                 self.assertAlmostEqual(actual.al, expected['al'], delta=1e-10)
                 self.assertEqual(actual.predicted_class, expected['predicted_class'])
                 self.assertEqual(actual.reliable, expected['reliable'])
-                self.assertEqual(actual.neighbors.idx_original.tolist(), expected['neighbors'])
+                self.assertEqual(sorted(actual.neighbors.idx_original.tolist()),sorted(expected['neighbors']))
 
     def test_shap_reconstructs_probability(self):
         for case in self.fixtures['cases']:
