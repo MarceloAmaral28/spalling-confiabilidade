@@ -1,5 +1,7 @@
 # Spalling do concreto
 
+**[English version](README.en.md)**
+
 Aplicativo web para predição da ocorrência de spalling do concreto, avaliação da confiabilidade pontual pelo método DCAL e explicação local por valores SHAP.
 
 **[Acessar o aplicativo](https://spalling-confiabilidade.streamlit.app/)**
